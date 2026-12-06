@@ -93,6 +93,7 @@ Route::prefix('api')->group(function () {
         Route::post('/follow-ups/{followUp}/toggle', [PlannerController::class, 'toggleFollowUp']);
         Route::delete('/follow-ups/{followUp}', [PlannerController::class, 'destroyFollowUp']);
         Route::post('/expenses', [PlannerController::class, 'storeExpense']);
+        Route::put('/expenses/{expense}/account', [PlannerController::class, 'updateExpenseAccount']);
         Route::delete('/expenses/{expense}', [PlannerController::class, 'destroyExpense']);
         Route::get('/expense-categories', [PlannerController::class, 'expenseCategories']);
         Route::post('/expense-categories', [PlannerController::class, 'storeExpenseCategory']);

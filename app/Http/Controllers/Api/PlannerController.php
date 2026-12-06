@@ -1935,6 +1935,19 @@ class PlannerController extends Controller
         return response()->noContent();
     }
 
+    public function updateExpenseAccount(Request $request, Expense $expense)
+    {
+        abort_unless($expense->user_id === $request->user()->id, 404);
+        $data = $request->validate(['financial_account_id' => ['required', 'integer']]);
+        $account = FinancialAccount::where('user_id', $request->user()->id)
+            ->where('is_active', true)
+            ->findOrFail($data['financial_account_id']);
+
+        $expense->update(['financial_account_id' => $account->id]);
+
+        return $this->expensePayload($expense->fresh(['category', 'account']));
+    }
+
     public function storeExpenseCategory(Request $request)
     {
         $data = $request->validate([
